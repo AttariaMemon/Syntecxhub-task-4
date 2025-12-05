@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Kanban Board</h1>
+      <p>Drag cards between columns. State saved in localStorage.</p>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button id="reset" class="btn clear-btn small">Reset Board</button>
+      <button id="export" class="btn small">Export JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board" id="board"></section>
+  </main>
+
+  <footer>
+    Tip: double-click a card to edit. Use + buttons to add tasks.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+:root{
+  --bg:#0f172a;             /* Dark navy background */
+  --card:#1e293b;           /* Card dark slate */
+  --muted:#94a3b8;          /* Muted text */
+
+  --todo:#3b82f6;           /* Blue column */
+  --doing:#f59e0b;          /* Yellow/orange column */
+  --done:#10b981;           /* Green column */
+
+  --accent:#8b5cf6;         /* Purple accent */
+  --radius:14px;
+  --gap:18px;
+}
+
+/* Global Setup */
+*{
+  box-sizing:border-box;
+  transition:0.25s ease;
+  color:white;
+}
+
+body{
+  margin:0;
+  font-family:Inter, system-ui;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  padding:24px;
+  animation:fadeIn 0.8s ease;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to   {opacity:1; transform:translateY(0);}
+}
+
+@keyframes pop {
+  0%   {transform:scale(0.95); opacity:0;}
+  100% {transform:scale(1); opacity:1;}
+}
+
+/* Header */
+header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+header h1{
+  font-size:20px;
+  margin:0;
+  color:#e2e8f0;
+}
+
+/* Board Layout */
+board{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--gap);
+}
+
+@media (max-width:800px){
+  .board{grid-template-columns:1fr;}
+}
+
+/* Columns */
+.column{
+  background:rgba(255,255,255,0.05);
+  padding:14px;
+  border-radius:var(--radius);
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.25);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  animation:pop 0.6s ease;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.col-todo{
+  background:linear-gradient(180deg,rgba(59,130,246,0.25),rgba(30,41,59,0.3));
+}
+.col-doing{
+  background:linear-gradient(180deg,rgba(245,158,11,0.25),rgba(30,41,59,0.3));
+}
+.col-done{
+  background:linear-gradient(180deg,rgba(16,185,129,0.25),rgba(30,41,59,0.3));
+}
+
+/* Task List */
+.list{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:6px;
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  padding:12px 14px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  cursor:grab;
+  font-size:15px;
+  animation:pop 0.3s ease;
+  border-left:5px solid var(--accent);
+  position:relative;
+}
+
+/* Hover Glow */
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 20px rgba(139,92,246,0.35);
+}
+
+/* Dragging Effect */
+.card.dragging{
+  opacity:0.5;
+  transform:scale(0.97);
+  box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+/* Button Base */
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  background: var(--accent);
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.7);
+}
+
+/* Clear Button (Reset button) */
+.clear-btn {
+  background: #ef4444; /* Bright Red */
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+}
+
+.clear-btn:hover {
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Small Button */
+.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+
